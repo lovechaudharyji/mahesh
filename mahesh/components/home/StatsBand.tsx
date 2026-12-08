@@ -68,7 +68,7 @@ export function StatsBand() {
         aria-hidden
       />
 
-      <div className="relative px-14 sm:px-24 lg:px-28">
+      <div className="relative px-5 sm:px-24 lg:px-28">
         <div className="flex flex-col gap-2 text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-green-2">
             Facility Concept Capacity

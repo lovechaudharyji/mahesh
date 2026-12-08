@@ -24,7 +24,7 @@ export function CaseStudies() {
       <div className="pointer-events-none absolute right-1/4 bottom-1/4 size-72 rounded-full bg-green/30 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute left-[6%] bottom-10 size-80 rounded-full bg-green-2/30 blur-3xl" aria-hidden />
 
-      <div className="relative z-10 px-14 sm:px-24 lg:px-28">
+      <div className="relative z-10 px-5 sm:px-24 lg:px-28">
         <SectionHeading
           eyebrow="Case Studies"
           align="center"

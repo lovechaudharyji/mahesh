@@ -6,31 +6,35 @@ import { comparison, emissions } from "@/content/technology";
 export function ComparisonSection() {
   return (
     <section id="comparison" className="scroll-mt-28 bg-white py-20 sm:py-24">
-      <div className="px-14 sm:px-24 lg:px-28">
+      <div className="px-5 sm:px-24 lg:px-28">
         <SectionHeading eyebrow="Technology Comparison" title={comparison.headline} align="center" />
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
-            <div className="overflow-hidden rounded-2xl border border-line shadow-sm">
+            <div className="overflow-x-auto rounded-2xl border border-line shadow-sm">
               <div className="grid grid-cols-[1fr_1.1fr_1fr] bg-navy text-white">
-                <div className="px-4 py-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60 sm:px-6">
+                <div className="px-2.5 py-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/60 sm:px-6 sm:py-4 sm:text-[11px] sm:tracking-[0.14em]">
                   Criteria
                 </div>
-                <div className="bg-green px-4 py-4 text-[12px] font-bold sm:px-6">Plasma Gasification</div>
-                <div className="px-4 py-4 text-[12px] font-bold sm:px-6">Incineration</div>
+                <div className="bg-green px-2.5 py-3 text-[10.5px] font-bold sm:px-6 sm:py-4 sm:text-[12px]">
+                  Plasma Gasification
+                </div>
+                <div className="px-2.5 py-3 text-[10.5px] font-bold sm:px-6 sm:py-4 sm:text-[12px]">
+                  Incineration
+                </div>
               </div>
               <div className="divide-y divide-line">
                 {comparison.criteria.map((row) => (
                   <div key={row.criterion} className="grid grid-cols-[1fr_1.1fr_1fr] items-stretch">
-                    <div className="flex items-center px-4 py-5 text-[13px] font-semibold text-navy sm:px-6">
+                    <div className="flex items-center px-2.5 py-3 text-[11px] font-semibold text-navy sm:px-6 sm:py-5 sm:text-[13px]">
                       {row.criterion}
                     </div>
-                    <div className="flex items-start gap-2.5 bg-green-light/50 px-4 py-5 text-[13px] leading-relaxed text-ink sm:px-6">
-                      <Check className="mt-0.5 size-4 shrink-0 text-green" aria-hidden />
+                    <div className="flex items-start gap-1.5 bg-green-light/50 px-2.5 py-3 text-[11px] leading-snug text-ink sm:gap-2.5 sm:px-6 sm:py-5 sm:text-[13px] sm:leading-relaxed">
+                      <Check className="mt-0.5 size-3.5 shrink-0 text-green sm:size-4" aria-hidden />
                       <span>{row.plasma}</span>
                     </div>
-                    <div className="flex items-start gap-2.5 px-4 py-5 text-[13px] leading-relaxed text-muted sm:px-6">
-                      <Minus className="mt-0.5 size-4 shrink-0 text-muted/60" aria-hidden />
+                    <div className="flex items-start gap-1.5 px-2.5 py-3 text-[11px] leading-snug text-muted sm:gap-2.5 sm:px-6 sm:py-5 sm:text-[13px] sm:leading-relaxed">
+                      <Minus className="mt-0.5 size-3.5 shrink-0 text-muted/60 sm:size-4" aria-hidden />
                       <span>{row.incineration}</span>
                     </div>
                   </div>

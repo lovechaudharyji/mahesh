@@ -59,7 +59,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-white pt-10 pb-10 sm:pt-12 lg:pt-16"
+      className="relative isolate overflow-hidden bg-white pt-20 pb-10 sm:pt-12 lg:pt-16"
     >
       {/* Full-bleed background image with scroll parallax */}
       <motion.div
@@ -78,7 +78,7 @@ export function Hero() {
         />
       </motion.div>
 
-      <div className="relative z-10 px-14 sm:px-24 lg:px-28">
+      <div className="relative z-10 px-5 sm:px-24 lg:px-28">
         <motion.div className="max-w-2xl" variants={container} initial="hidden" animate="show">
           {/* Eyebrow */}
           <motion.span
@@ -165,7 +165,7 @@ export function Hero() {
                       <card.icon className="size-6" aria-hidden />
                     </span>
                     <div>
-                      <h3 className="text-[14px] font-bold text-navy sm:text-[15px] whitespace-nowrap">
+                      <h3 className="text-[14px] font-bold text-navy sm:text-[15px] sm:whitespace-nowrap">
                         {card.title}
                       </h3>
                       <p className="text-[12.5px] text-muted">{card.subtitle}</p>

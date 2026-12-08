@@ -19,7 +19,7 @@ const companies = [
 export function SocialProof() {
   return (
     <section className="border-y border-line bg-page py-14">
-      <div className="px-14 sm:px-24 lg:px-28">
+      <div className="px-5 sm:px-24 lg:px-28">
         <p className="mb-8 text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-muted">
           Trusted by 100+ businesses across India &amp; globally
         </p>

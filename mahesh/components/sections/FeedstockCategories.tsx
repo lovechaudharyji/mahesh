@@ -26,11 +26,11 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 export function FeedstockCategories() {
   return (
     <section className="bg-page py-20 sm:py-24">
-      <div className="px-14 sm:px-24 lg:px-28">
+      <div className="px-5 sm:px-24 lg:px-28">
         <SectionHeading
           eyebrow="Feedstock Flexibility"
           title={
-            <span className="whitespace-nowrap">
+            <span className="sm:whitespace-nowrap">
               One Technology. <span className="text-green">Multiple Waste</span> Streams.
             </span>
           }
@@ -38,11 +38,15 @@ export function FeedstockCategories() {
           align="center"
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-12 -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {wasteCategories.map((category, i) => {
             const Icon = iconMap[category.id] ?? Biohazard;
             return (
-              <Reveal key={category.id} delay={i * 90}>
+              <Reveal
+                key={category.id}
+                delay={i * 90}
+                className="w-[78vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+              >
                 <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-sm transition-shadow hover:shadow-lg">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Img

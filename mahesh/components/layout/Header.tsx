@@ -38,15 +38,17 @@ export function Header() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isHome = pathname === "/";
+  const solidHeader = scrolled || mobileOpen || !isHome;
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled ? "border-b border-line bg-white/95 shadow-sm" : "bg-transparent",
+        solidHeader ? "border-b border-line bg-white/95 shadow-sm" : "bg-transparent",
       )}
     >
-      <div className="flex h-[68px] items-center justify-between gap-6 px-14 sm:px-24 lg:px-28">
+      <div className="flex h-[68px] items-center justify-between gap-6 px-5 sm:px-24 lg:px-28">
         <Link href="/" aria-label="Positronics Innovation — Home" className="shrink-0">
           <Logo />
         </Link>
@@ -104,7 +106,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={headerCta.href} className="hidden sm:inline-flex" icon={<ArrowRight className="size-4" />}>
+          <Button href={headerCta.href} className="hidden xl:inline-flex" icon={<ArrowRight className="size-4" />}>
             {headerCta.label}
           </Button>
           <button
@@ -122,7 +124,7 @@ export function Header() {
       {/* Mobile nav */}
       {mobileOpen && (
         <div className="fixed inset-x-0 top-[68px] bottom-0 z-40 overflow-y-auto border-t border-line bg-white xl:hidden">
-          <div className="px-14 py-5 sm:px-24 lg:px-28">
+          <div className="px-5 py-5 sm:px-24 lg:px-28">
             <nav aria-label="Mobile" className="flex flex-col">
               {primaryNav.map((item) => (
                 <div key={item.label} className="border-b border-line/70">

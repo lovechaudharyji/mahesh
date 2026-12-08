@@ -73,7 +73,7 @@ export default function HomePage() {
         <div className="pointer-events-none absolute left-1/4 -bottom-28 size-96 rounded-full bg-green/15 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute right-12 bottom-0 size-64 rounded-full bg-green-2/20 blur-3xl" aria-hidden />
 
-        <div className="relative z-10 px-14 sm:px-24 lg:px-28">
+        <div className="relative z-10 px-5 sm:px-24 lg:px-28">
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left — Stacked image with floating cards */}
             <Reveal>

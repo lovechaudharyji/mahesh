@@ -15,7 +15,7 @@ export function InstitutionsShowcase() {
   return (
     <section id="research" className="scroll-mt-28 relative overflow-hidden bg-navy py-12 sm:py-14">
       <div className="absolute inset-0 bg-grid-dark opacity-40" aria-hidden />
-      <div className="relative px-14 sm:px-24 lg:px-28">
+      <div className="relative px-5 sm:px-24 lg:px-28">
         <SectionHeading
           eyebrow="Research & Institutional Credentials"
           title={<span style={{ color: "#24865A" }}>Vetted by Experts. Driven by Research.</span>}
@@ -24,11 +24,15 @@ export function InstitutionsShowcase() {
           align="center"
         />
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
           {institutions.map((inst, i) => {
             const Icon = institutionIcons[inst.id] ?? Building2;
             return (
-              <Reveal key={inst.id} delay={i * 80}>
+              <Reveal
+                key={inst.id}
+                delay={i * 80}
+                className="w-[78vw] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+              >
                 <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.06] p-5">
                   <span className="grid size-11 place-items-center rounded-xl bg-green/20 text-green-2">
                     <Icon className="size-5" aria-hidden />
@@ -59,7 +63,7 @@ export function InstitutionsShowcase() {
 export function CoalGasExperience() {
   return (
     <section id="coal-gas" className="scroll-mt-28 bg-white py-20 sm:py-24">
-      <div className="px-14 sm:px-24 lg:px-28">
+      <div className="px-5 sm:px-24 lg:px-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <SectionHeading eyebrow="Implementation Experience" title={coalProducerGas.headline} />
