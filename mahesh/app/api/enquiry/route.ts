@@ -1,14 +1,6 @@
 import type { NextRequest } from "next/server";
 
-const requiredFields = [
-  "fullName",
-  "company",
-  "email",
-  "industry",
-  "wasteCategory",
-  "projectType",
-  "message",
-] as const;
+const requiredFields = ["name", "phone", "city", "email", "message"] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_FIELD_LENGTH = 4000;
@@ -46,7 +38,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (!EMAIL_RE.test(asString(body.email))) {
-    return Response.json({ error: "A valid business email is required." }, { status: 400 });
+    return Response.json({ error: "A valid email address is required." }, { status: 400 });
   }
 
   for (const value of Object.values(body)) {

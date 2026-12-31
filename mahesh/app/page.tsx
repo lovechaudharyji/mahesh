@@ -129,17 +129,27 @@ export default function HomePage() {
 
               <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-ink/80">
                 <p>
-                  Positronics Innovation Pvt. Ltd. focuses on advanced plasma gasification solution
-                  designed to convert difficult waste streams into valuable resources.
+                  The name is a signal to us of the massless unit — positively charged particles. The
+                  name resembles the electron, as in electronics, but of an opposite charge.
                 </p>
                 <p>
-                  Its technology platform, the Positronics Plasma Energy System (PPES), is designed
-                  around waste conversion, syngas generation, energy recovery and downstream product
-                  pathways.
+                  Incorporated on September 17, 2015, the company is a private company based in
+                  Kolkata, West Bengal. It is backed by its founder, Mr. Shyama Prasad Manna — a
+                  B.Tech (Hons) from IIT Kharagpur (1985) — with the idea of developing innovative
+                  products in the field of New and Renewable Energy for domestic and industrial use,
+                  while simultaneously running conventional projects.
                 </p>
                 <p>
-                  The technology aims to shift waste management from conventional disposal towards
-                  resource valorization and circular economy applications.
+                  A waste-to-energy (WTE) company typically focuses on converting various forms of
+                  waste — including municipal solid waste, industrial waste and agricultural residues
+                  — into useful energy sources such as electricity, heat or fuels, contributing to
+                  renewable energy production. These companies aim to provide sustainable solutions to
+                  waste management by reducing landfill use.
+                </p>
+                <p>
+                  <span className="font-semibold text-navy">Plasma Gasification:</span>{" "}
+                  high-temperature technology for converting waste into syngas without direct
+                  combustion.
                 </p>
               </div>
 

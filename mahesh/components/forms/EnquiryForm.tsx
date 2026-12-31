@@ -1,280 +1,192 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2, AlertTriangle, Send } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const industries = [
-  "Steel",
-  "Cement",
-  "Chemical",
-  "Municipal",
-  "Manufacturing",
-  "Healthcare",
-  "Energy",
-  "Infrastructure",
-  "Other",
-];
+const inputClass =
+  "w-full rounded-xl border border-line bg-page/60 px-4 py-3 text-[14px] text-navy outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-green/60 focus:bg-white focus:ring-2 focus:ring-green/20";
 
-const wasteCategories = [
-  "Municipal Solid Waste",
-  "Industrial Waste",
-  "Medical Waste",
-  "Plastic Waste",
-  "Agricultural Waste",
-  "Oil Sludge",
-  "Hazardous Waste",
-  "Mixed Waste",
-  "Other",
-];
+const labelClass = "text-[12.5px] font-semibold text-navy";
 
-const projectTypes = [
-  "Waste-to-Energy",
-  "Waste-to-Hydrogen",
-  "Waste Processing",
-  "Syngas Generation",
-  "Industrial Gasification",
-  "Other",
-];
+const cardClass = "rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8";
 
-type Fields = {
-  fullName: string;
-  company: string;
-  email: string;
-  phone: string;
-  country: string;
-  industry: string;
-  wasteCategory: string;
-  quantity: string;
-  location: string;
-  projectType: string;
-  message: string;
-};
+const EMPTY = { name: "", phone: "", city: "", email: "", message: "" };
 
-const initial: Fields = {
-  fullName: "",
-  company: "",
-  email: "",
-  phone: "",
-  country: "",
-  industry: "",
-  wasteCategory: "",
-  quantity: "",
-  location: "",
-  projectType: "",
-  message: "",
-};
+type Fields = typeof EMPTY;
 
-type Errors = Partial<Record<keyof Fields, string>>;
+export function EnquiryForm({ id, bare = false }: { id?: string; bare?: boolean }) {
+  const [form, setForm] = useState<Fields>(EMPTY);
+  const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-function validate(values: Fields): Errors {
-  const errors: Errors = {};
-  if (!values.fullName.trim()) errors.fullName = "Please enter your full name.";
-  if (!values.company.trim()) errors.company = "Please enter your company name.";
-  if (!values.email.trim()) errors.email = "Please enter your business email.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email)) errors.email = "Please enter a valid email address.";
-  if (values.phone.trim() && !/^[+\d][\d\s()-]{6,}$/.test(values.phone.trim()))
-    errors.phone = "Please enter a valid phone number.";
-  if (!values.industry) errors.industry = "Please select an industry.";
-  if (!values.wasteCategory) errors.wasteCategory = "Please select a waste category.";
-  if (!values.projectType) errors.projectType = "Please select a project type.";
-  if (!values.message.trim()) errors.message = "Please describe your requirement.";
-  return errors;
-}
+  const field = (key: keyof Fields) => ({
+    value: form[key],
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      setForm((prev) => ({ ...prev, [key]: e.target.value })),
+  });
 
-const labelClass = "mb-1.5 block text-[13px] font-semibold text-navy";
-const fieldClass =
-  "w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-muted/70 focus:border-green focus:ring-2 focus:ring-green/20";
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSending(true);
+    setError(null);
 
-export function EnquiryForm({ id }: { id?: string }) {
-  const [values, setValues] = useState<Fields>(initial);
-  const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "unconfigured">("idle");
-  const [notice, setNotice] = useState("");
-
-  const update = (key: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }));
-    setErrors((prev) => (prev[key] ? { ...prev, [key]: undefined } : prev));
-  };
-
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
-      const firstKey = Object.keys(nextErrors)[0];
-      document.getElementById(`enquiry-${firstKey}`)?.focus();
-      return;
-    }
-
-    setStatus("submitting");
-    setNotice("");
     try {
-      const res = await fetch("/api/enquiry", {
+      const response = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify(form),
       });
-      if (res.status === 503) {
-        setStatus("unconfigured");
-        setNotice(
-          "The enquiry backend is not configured yet. Please set the enquiry destination in your environment variables, then resubmit.",
+
+      if (!response.ok) {
+        const data = await response.json().catch(() => null);
+        setError(
+          response.status === 503
+            ? "The enquiry backend is not configured yet. Please set ENQUIRY_WEBHOOK_URL, then resubmit."
+            : (data?.error ?? "Something went wrong. Please try again."),
         );
         return;
       }
-      if (!res.ok) throw new Error("Request failed");
-      setStatus("success");
-      setValues(initial);
+
+      setSent(true);
+      setForm(EMPTY);
     } catch {
-      setStatus("error");
-      setNotice("Something went wrong while sending your enquiry. Please try again or contact us directly.");
+      setError("Network error — please check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
-  if (status === "success") {
+  if (sent) {
     return (
-      <div id={id} className="rounded-xl border border-green/30 bg-green-light/60 p-8 text-center">
-        <CheckCircle2 className="mx-auto size-12 text-green" aria-hidden />
-        <h3 className="mt-4 text-xl font-bold text-navy">Thank you — your enquiry has been submitted.</h3>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
-          Our team will review your waste-stream and project details and respond to discuss the next steps.
+      <div
+        id={id}
+        className="flex flex-col items-center justify-center rounded-2xl border border-green/30 bg-green-light/60 p-6 py-10 text-center sm:p-8"
+      >
+        <span className="grid size-16 place-items-center rounded-full bg-green/15 text-green">
+          <CheckCircle2 className="size-8" aria-hidden />
+        </span>
+        <h3 className="mt-5 text-xl font-bold text-navy">Message received — thank you.</h3>
+        <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-muted">
+          A Positronics Innovation specialist will get back to you within one working day.
         </p>
-        <Button className="mt-6" variant="outline" onClick={() => setStatus("idle")}>
-          Submit another enquiry
-        </Button>
+        <button
+          type="button"
+          onClick={() => setSent(false)}
+          className="mt-6 text-[13px] font-semibold text-green transition-colors hover:text-navy"
+        >
+          Send another message
+        </button>
       </div>
     );
   }
 
   return (
-    <form id={id} onSubmit={onSubmit} noValidate className="rounded-xl border border-line bg-white p-6 shadow-sm sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Field id="fullName" label="Full Name" error={errors.fullName}>
-          <input id="enquiry-fullName" className={fieldClass} value={values.fullName} onChange={update("fullName")} placeholder="Your name" autoComplete="name" />
-        </Field>
-        <Field id="company" label="Company Name" error={errors.company}>
-          <input id="enquiry-company" className={fieldClass} value={values.company} onChange={update("company")} placeholder="Company" autoComplete="organization" />
-        </Field>
-        <Field id="email" label="Business Email" error={errors.email}>
-          <input id="enquiry-email" type="email" className={fieldClass} value={values.email} onChange={update("email")} placeholder="you@company.com" autoComplete="email" />
-        </Field>
-        <Field id="phone" label="Phone Number" error={errors.phone} optional>
-          <input id="enquiry-phone" type="tel" className={fieldClass} value={values.phone} onChange={update("phone")} placeholder="+91 ..." autoComplete="tel" />
-        </Field>
-        <Field id="country" label="Country" optional>
-          <input id="enquiry-country" className={fieldClass} value={values.country} onChange={update("country")} placeholder="Country" autoComplete="country-name" />
-        </Field>
-        <Field id="location" label="Project Location" optional>
-          <input id="enquiry-location" className={fieldClass} value={values.location} onChange={update("location")} placeholder="City / State" />
-        </Field>
-        <Field id="industry" label="Industry" error={errors.industry}>
-          <select id="enquiry-industry" className={fieldClass} value={values.industry} onChange={update("industry")}>
-            <option value="">Select industry</option>
-            {industries.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field id="wasteCategory" label="Waste Category" error={errors.wasteCategory}>
-          <select id="enquiry-wasteCategory" className={fieldClass} value={values.wasteCategory} onChange={update("wasteCategory")}>
-            <option value="">Select waste category</option>
-            {wasteCategories.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field id="quantity" label="Estimated Waste Quantity" optional>
-          <input id="enquiry-quantity" className={fieldClass} value={values.quantity} onChange={update("quantity")} placeholder="e.g. 100 TPD" />
-        </Field>
-        <Field id="projectType" label="Project Type" error={errors.projectType}>
-          <select id="enquiry-projectType" className={fieldClass} value={values.projectType} onChange={update("projectType")}>
-            <option value="">Select project type</option>
-            {projectTypes.map((o) => (
-              <option key={o} value={o}>
-                {o}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <div className="sm:col-span-2">
-          <Field id="message" label="Message" error={errors.message}>
-            <textarea
-              id="enquiry-message"
-              rows={5}
-              className={cn(fieldClass, "resize-y")}
-              value={values.message}
-              onChange={update("message")}
-              placeholder="Describe your waste stream, project requirements and objectives."
-            />
-          </Field>
-        </div>
+    <form
+      id={id}
+      onSubmit={handleSubmit}
+      className={cn("flex flex-col gap-4", !bare && cardClass)}
+    >
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>Full name</span>
+          <input
+            required
+            name="name"
+            autoComplete="name"
+            placeholder="Your name"
+            className={inputClass}
+            {...field("name")}
+          />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>Phone number</span>
+          <input
+            required
+            name="phone"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="+91 98765 43210"
+            className={inputClass}
+            {...field("phone")}
+          />
+        </label>
       </div>
 
-      {notice && (
-        <div
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>City / State</span>
+          <input
+            required
+            name="city"
+            placeholder="Kolkata, West Bengal"
+            className={inputClass}
+            {...field("city")}
+          />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className={labelClass}>Email address</span>
+          <input
+            required
+            type="email"
+            name="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            className={inputClass}
+            {...field("email")}
+          />
+        </label>
+      </div>
+
+      <label className="flex flex-col gap-2">
+        <span className={labelClass}>Enquiry note</span>
+        <textarea
+          required
+          name="message"
+          rows={4}
+          placeholder="Tell us about your waste stream, capacity requirement or the project you are planning."
+          className={cn(inputClass, "resize-none")}
+          {...field("message")}
+        />
+      </label>
+
+      {error ? (
+        <p
           role="alert"
-          className={cn(
-            "mt-5 flex items-start gap-3 rounded-md border p-4 text-[13px] leading-relaxed",
-            status === "unconfigured"
-              ? "border-amber-300 bg-amber-50 text-amber-900"
-              : "border-red-300 bg-red-50 text-red-800",
-          )}
+          className="flex items-start gap-3 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-[12.5px] font-medium text-red-800"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <span>{notice}</span>
-        </div>
-      )}
-
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-        <p className="max-w-sm text-[12px] leading-relaxed text-muted">
-          Submitting this form sends your details to our team. Fields marked optional can be left blank.
+          <span>{error}</span>
         </p>
-        <Button type="submit" size="lg" disabled={status === "submitting"}>
-          {status === "submitting" ? (
-            <>
-              <Loader2 className="size-4 animate-spin" aria-hidden /> Sending…
-            </>
-          ) : (
-            <>
-              Submit Enquiry <Send className="size-4" aria-hidden />
-            </>
-          )}
-        </Button>
-      </div>
+      ) : null}
+
+      <button
+        type="submit"
+        disabled={sending}
+        className="group/btn relative mt-1 inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-r from-green to-green-2 px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_30px_-8px_rgba(36,134,90,0.65)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_44px_-10px_rgba(36,134,90,0.85)] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+      >
+        <span className="pointer-events-none absolute inset-0 -translate-x-[120%] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover/btn:translate-x-[120%]" />
+        <span className="relative z-10 inline-flex items-center gap-2.5">
+          {sending ? "Sending…" : "Send Message"}
+          <svg
+            viewBox="0 0 24 24"
+            className="size-4 transition-transform duration-300 group-hover/btn:translate-x-1"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </button>
+
+      <p className="text-center text-[11.5px] text-muted">
+        Your details stay with Positronics Innovation — never sold or shared.
+      </p>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  error,
-  optional,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  optional?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label htmlFor={`enquiry-${id}`} className={labelClass}>
-        {label}
-        {optional && <span className="ml-1 font-normal text-muted">(optional)</span>}
-      </label>
-      {children}
-      {error && (
-        <p id={`enquiry-${id}-error`} className="mt-1.5 text-[12px] font-medium text-red-600">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

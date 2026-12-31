@@ -38,8 +38,9 @@ export function Header() {
   }, [mobileOpen]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const isHome = pathname === "/";
-  const solidHeader = scrolled || mobileOpen || !isHome;
+  // Pages whose hero artwork starts at the very top — keep the header transparent over them.
+  const overlaysHero = pathname === "/" || pathname === "/contact" || pathname === "/about";
+  const solidHeader = scrolled || mobileOpen || !overlaysHero;
 
   return (
     <header
@@ -106,9 +107,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <Button href={headerCta.href} className="hidden xl:inline-flex" icon={<ArrowRight className="size-4" />}>
-            {headerCta.label}
-          </Button>
+          <div className="hidden xl:block">
+            <Button href={headerCta.href} icon={<ArrowRight className="size-4" />}>
+              {headerCta.label}
+            </Button>
+          </div>
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

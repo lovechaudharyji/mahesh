@@ -106,7 +106,7 @@ export function ProductsEcosystem() {
                 </p>
                 <p className="mt-3 text-[13.5px] leading-relaxed text-white/70">{wasteDiversion.label}</p>
                 <Button
-                  href="/solutions#downstream-products"
+                  href="/technology#process-flow"
                   variant="outlineLight"
                   className="mt-6"
                   icon={<ArrowRight className="size-4" />}

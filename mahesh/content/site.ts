@@ -46,42 +46,9 @@ export const primaryNav: NavItem[] = [
       { label: "Plasma Gasification", href: "/technology#plasma-gasification", description: "Ultra-high-temperature waste conversion" },
       { label: "Plasma Energy System", href: "/technology#ppes", description: "Integrated waste-to-value platform" },
       { label: "Process Flow", href: "/technology#process-flow", description: "Five-stage intake to recovery" },
-      { label: "System Architecture", href: "/technology#architecture", description: "End-to-end engineering layout" },
-      { label: "Performance Data", href: "/technology#performance", description: "Power, water and syngas figures" },
     ],
   },
-  {
-    label: "Solutions",
-    href: "/solutions",
-    children: [
-      { label: "Waste-to-Energy", href: "/solutions#waste-to-energy" },
-      { label: "Waste-to-Hydrogen", href: "/solutions#waste-to-hydrogen" },
-      { label: "Syngas Generation", href: "/solutions#syngas-generation" },
-      { label: "Waste Processing", href: "/solutions#waste-processing" },
-      { label: "Downstream Products", href: "/solutions#downstream-products" },
-    ],
-  },
-  {
-    label: "Applications",
-    href: "/applications",
-    children: [
-      { label: "Municipal Waste", href: "/applications#municipal-waste" },
-      { label: "Industrial Waste", href: "/applications#industrial-waste" },
-      { label: "Medical Waste", href: "/applications#medical-waste" },
-      { label: "Agricultural Waste", href: "/applications#agricultural-waste" },
-      { label: "Hazardous Waste", href: "/applications#hazardous-waste" },
-    ],
-  },
-  {
-    label: "Projects",
-    href: "/projects",
-    children: [
-      { label: "Case Studies", href: "/projects#case-studies" },
-      { label: "Industrial Implementations", href: "/projects#industrial" },
-      { label: "Research Projects", href: "/projects#research" },
-      { label: "Field Deployments", href: "/projects#deployments" },
-    ],
-  },
+  { label: "Products", href: "/products" },
   { label: "Contact", href: "/contact" },
 ];
 

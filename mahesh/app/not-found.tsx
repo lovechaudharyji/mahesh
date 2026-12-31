@@ -5,8 +5,6 @@ import { Button } from "@/components/ui/Button";
 
 const quickLinks = [
   { label: "Technology", href: "/technology" },
-  { label: "Solutions", href: "/solutions" },
-  { label: "Projects", href: "/projects" },
   { label: "Contact", href: "/contact" },
 ];
 

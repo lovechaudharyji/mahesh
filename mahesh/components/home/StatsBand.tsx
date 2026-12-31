@@ -78,13 +78,17 @@ export function StatsBand() {
           </h2>
         </div>
 
-        {/* Stats cards — subtle vertical drift on scroll */}
+        {/* Stats cards — horizontal snap scroller on phones, grid from sm up */}
         <motion.div
-          className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="-mx-5 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4"
           style={reduce ? undefined : { y: cardsY }}
         >
           {stats.map((stat, i) => (
-            <Reveal key={stat.label} delay={i * 90}>
+            <Reveal
+              key={stat.label}
+              delay={i * 90}
+              className="w-[74%] shrink-0 snap-start sm:w-auto sm:shrink"
+            >
               <div className="border-l-2 border-green/50 pl-4">
                 <p className="font-heading text-3xl font-extrabold tracking-tight text-white lg:text-4xl">
                   {stat.display ?? (
